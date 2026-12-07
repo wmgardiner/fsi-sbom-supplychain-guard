@@ -1,0 +1,23 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "components": [
+    {
+      "name": "cryptography",
+      "version": "43.0.1",
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "abc123"}]
+    },
+    {
+      "name": "log4j-core",
+      "version": "2.14.1",
+      "licenses": [{"license": {"id": "Apache-2.0"}}]
+    },
+    {
+      "name": "legacy-pdf-gen",
+      "version": "^1.2.0",
+      "licenses": [{"license": {"id": "AGPL-3.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "def456"}]
+    }
+  ]
+}
