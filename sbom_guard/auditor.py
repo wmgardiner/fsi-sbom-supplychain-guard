@@ -105,3 +105,11 @@ def parse_spdx_to_cyclonedx(spdx: Dict[str, Any]) -> Dict[str, Any]:
             }
         )
     return {"bomFormat": "CycloneDX", "components": components}
+
+
+def summarize_sbom_findings(findings: List[SbomFinding]) -> Dict[str, int]:
+    """Return finding counts grouped by severity."""
+    counts = {"critical": 0, "high": 0, "medium": 0, "low": 0}
+    for f in findings:
+        counts[f.severity] = counts.get(f.severity, 0) + 1
+    return counts
