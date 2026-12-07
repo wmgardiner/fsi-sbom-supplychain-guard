@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from sbom_guard.auditor import audit_sbom, parse_spdx_to_cyclonedx
+from sbom_guard.auditor import audit_sbom, parse_spdx_to_cyclonedx, summarize_sbom_findings
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 
@@ -43,6 +43,13 @@ class TestSbomAuditor(unittest.TestCase):
         }
         findings = audit_sbom(parse_spdx_to_cyclonedx(spdx))
         self.assertEqual({f.rule_id for f in findings}, {"SBOM-CVE-001", "SBOM-LIC-001", "SBOM-HASH-001"})
+
+
+    def test_summarize_sbom_findings(self) -> None:
+        sbom = json.loads((EXAMPLES_DIR / "sample_sbom.json").read_text(encoding="utf-8"))
+        summary = summarize_sbom_findings(audit_sbom(sbom))
+        self.assertEqual(summary["critical"], 1)
+        self.assertEqual(summary["high"], 1)
 
 
 if __name__ == "__main__":
