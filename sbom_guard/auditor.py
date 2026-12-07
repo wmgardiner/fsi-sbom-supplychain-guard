@@ -87,3 +87,21 @@ def audit_sbom(sbom: Dict[str, Any]) -> List[SbomFinding]:
                 )
             )
     return findings
+
+
+def parse_spdx_to_cyclonedx(spdx: Dict[str, Any]) -> Dict[str, Any]:
+    """Convert an SPDX JSON packages list into CycloneDX-compatible component dicts."""
+    components = []
+    for pkg in spdx.get("packages", []):
+        lic = pkg.get("licenseConcluded") or pkg.get("licenseDeclared")
+        licenses = [{"license": {"id": lic}}] if lic and lic != "NOASSERTION" else []
+        hashes = [{"alg": c.get("algorithm", ""), "content": c.get("checksumValue", "")} for c in pkg.get("checksums", [])]
+        components.append(
+            {
+                "name": pkg.get("name", "unknown"),
+                "version": pkg.get("versionInfo", ""),
+                "licenses": licenses,
+                "hashes": hashes,
+            }
+        )
+    return {"bomFormat": "CycloneDX", "components": components}

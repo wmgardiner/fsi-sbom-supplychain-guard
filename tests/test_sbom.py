@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from sbom_guard.auditor import audit_sbom
+from sbom_guard.auditor import audit_sbom, parse_spdx_to_cyclonedx
 
 EXAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 
@@ -28,6 +28,21 @@ class TestSbomAuditor(unittest.TestCase):
             ]
         }
         self.assertEqual(audit_sbom(sbom), [])
+
+
+    def test_spdx_adapter_converts_and_audits(self) -> None:
+        spdx = {
+            "packages": [
+                {
+                    "name": "openssl",
+                    "versionInfo": "1.0.2",
+                    "licenseConcluded": "GPL-3.0",
+                    "checksums": [],
+                }
+            ]
+        }
+        findings = audit_sbom(parse_spdx_to_cyclonedx(spdx))
+        self.assertEqual({f.rule_id for f in findings}, {"SBOM-CVE-001", "SBOM-LIC-001", "SBOM-HASH-001"})
 
 
 if __name__ == "__main__":
